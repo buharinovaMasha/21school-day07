@@ -5,18 +5,21 @@ void maxmin(int prob1, int prob2, int prob3, int *max, int *min);
 /* Найди максимальную и минимальную вероятности. */
 int main(void) {
   int x, y, z;
+  int max, min;
+  int status = 1;
 
   if (scanf("%d %d %d", &x, &y, &z) != 3) {
-    printf("n/a");
-    return 0;
+    status = 1;
   }
+  if (status){
+    maxmin(x, y, z, &max, &min);
+    printf("%d %d", max, min);
+  }
+  else {
+    printf("n/a");
 
-  int max, min;
-
-  maxmin(x, y, z, &max, &min);
-
-  printf("%d %d", max, min);
-
+  }
+  
   return 0;
 }
 
