@@ -9,29 +9,34 @@ void squaring(int *a, int n);
 int main(void) {
   int n;
   int data[NMAX];
+  int status = 1;
 
   if (input(data, &n) != 1) {
-    printf("n/a");
-    return 0;
+    status = 1;
   }
 
-  squaring(data, n);
-  output(data, n);
-
+  if (status == 1) {
+    squaring(data, n);
+    output(data, n);
+  } else {
+    printf("n/a");
+  }
   return 0;
 }
 
 int input(int *a, int *n) {
+  int status = 1;
   if (scanf("%d", n) != 1 || *n <= 0 || *n > NMAX) {
-    return 0;
+    status = 0;
   }
-
-  for (int *p = a; p - a < *n; p++) {
-    if (scanf("%d", p) != 1) {
-      return 0;
+  if (status) {
+    for (int *p = a; p - a < *n; p++) {
+      if (scanf("%d", p) != 1) {
+        status = 0;
+      }
     }
   }
-  return 1;
+  return status;
 }
 
 void output(int *a, int n) {
