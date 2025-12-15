@@ -36,6 +36,14 @@ int input(int *a, int *n) {
       }
     }
   }
+  if (status) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+      if (c != ' ' && c != '\t') {
+        status = 0;
+      }
+    }
+  }
   return status;
 }
 
