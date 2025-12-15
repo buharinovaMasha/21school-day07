@@ -12,7 +12,7 @@ int main(void) {
   int status = 1;
 
   if (input(data, &n) != 1) {
-    status = 1;
+    status = 0;
   }
 
   if (status == 1) {
