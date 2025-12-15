@@ -18,14 +18,12 @@ int main(void) {
   if (input(data, &n) != 1) {
     status = 0;
   }
-  if (status){
+  if (status) {
     output(data, n);
     output_result(max(data, n), min(data, n), mean(data, n), variance(data, n));
-  }
-  else {
+  } else {
     printf("n/a");
   }
-  
 
   return 0;
 }
@@ -36,15 +34,14 @@ int input(int *a, int *n) {
   if (scanf("%d", n) != 1 || *n <= 0 || *n > NMAX) {
     status = 0;
   }
-  if (status){
-     for (int *p = a; p - a < *n; p++) {
+  if (status) {
+    for (int *p = a; p - a < *n; p++) {
       if (scanf("%d", p) != 1) {
-      status = 0;
+        status = 0;
+      }
     }
   }
 
-  }
- 
   return status;
 }
 
