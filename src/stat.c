@@ -13,29 +13,39 @@ void output_result(int max_v, int min_v, double mean_v, double variance_v);
 int main(void) {
   int n;
   int data[NMAX];
+  int status = 1;
 
   if (input(data, &n) != 1) {
-    printf("n/a");
-    return 0;
+    status = 0;
   }
-  output(data, n);
-  output_result(max(data, n), min(data, n), mean(data, n), variance(data, n));
+  if (status){
+    output(data, n);
+    output_result(max(data, n), min(data, n), mean(data, n), variance(data, n));
+  }
+  else {
+    printf("n/a");
+  }
+  
 
   return 0;
 }
 
 int input(int *a, int *n) {
-  if (scanf("%d", n) != 1 || *n <= 0 || *n > NMAX) {
-    return 0;
-  }
+  int status = 1;
 
-  for (int *p = a; p - a < *n; p++) {
-    if (scanf("%d", p) != 1) {
-      return 0;
+  if (scanf("%d", n) != 1 || *n <= 0 || *n > NMAX) {
+    status = 0;
+  }
+  if (status){
+     for (int *p = a; p - a < *n; p++) {
+      if (scanf("%d", p) != 1) {
+      status = 0;
     }
   }
 
-  return 1;
+  }
+ 
+  return status;
 }
 
 void output(int *a, int n) {
