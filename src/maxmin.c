@@ -11,15 +11,13 @@ int main(void) {
   if (scanf("%d %d %d", &x, &y, &z) != 3) {
     status = 0;
   }
-  if (status){
+  if (status) {
     maxmin(x, y, z, &max, &min);
     printf("%d %d", max, min);
-  }
-  else {
+  } else {
     printf("n/a");
-
   }
-  
+
   return 0;
 }
 
