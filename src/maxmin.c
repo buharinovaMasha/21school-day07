@@ -9,7 +9,7 @@ int main(void) {
   int status = 1;
 
   if (scanf("%d %d %d", &x, &y, &z) != 3) {
-    status = 1;
+    status = 0;
   }
   if (status){
     maxmin(x, y, z, &max, &min);
